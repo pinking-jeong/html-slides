@@ -1,4 +1,4 @@
-/* 왼쪽 칸의 색인·찾기·숫자 — 차례 옆 탭. 색인의 장 번호·찾기 결과를 누르면 그 장으로 가서 그 말을 덱 화면에 형광으로 보인다.
+/* 왼쪽 칸의 색인·찾기·숫자(와 수정 요청 탭의 자리 — 그 칸은 requests.js) — 차례 옆 탭. 색인의 장 번호·찾기 결과를 누르면 그 장으로 가서 그 말을 덱 화면에 형광으로 보인다.
    숫자 탭(numui.js)은 어긋나 보이는 숫자를 묶어 보이고, 장 번호를 누르면 그 숫자들을 형광으로 보인다.
    찾기: Enter·↓ 다음, Shift+Enter·↑ 앞, ‘바꾸기’ 지금 것, ‘모두 바꾸기’ 덱 전체(되돌리기 한 칸). Ctrl+F 찾기, Ctrl+H 바꾸기. */
 
@@ -9,13 +9,15 @@ import { NumPanel } from './numui.js';
 
 const $ = (id) => document.getElementById(id);
 const REBUILD_MS = 400;
-const TABS = [['toc', 'tabToc', 'panToc'], ['idx', 'tabIdx', 'panIdx'], ['find', 'tabFind', 'panFind'], ['num', 'tabNum', 'panNum']];
+const TABS = [['toc', 'tabToc', 'panToc'], ['idx', 'tabIdx', 'panIdx'], ['find', 'tabFind', 'panFind'], ['num', 'tabNum', 'panNum'],
+  ['req', 'tabReq', 'panReq']];
 
 export class Side {
   /* model, go(i): 장으로, msg, settle(): 고치던 것 마무리, change(fn): 지금 장을 되돌리기 한 칸으로 고치기,
-     commitSlides(fn): 여러 장을 한 칸으로(바뀐 장 수를 돌려준다), pushOp(op): 되돌리기 칸에 바로 넣기 */
-  constructor({ model, go, msg, settle, change, commitSlides, pushOp }) {
-    Object.assign(this, { model, go, msg, settle, change, commitSlides, pushOp });
+     commitSlides(fn): 여러 장을 한 칸으로(바뀐 장 수를 돌려준다), pushOp(op): 되돌리기 칸에 바로 넣기,
+     onTab(key): 탭을 바꾼 뒤 — 수정 요청 탭(requests.js)이 제 칸을 채운다 */
+  constructor({ model, go, msg, settle, change, commitSlides, pushOp, onTab }) {
+    Object.assign(this, { model, go, msg, settle, change, commitSlides, pushOp, onTab });
     this.tab = 'toc';
     this.matches = [];
     this.cur = -1;
@@ -76,6 +78,7 @@ export class Side {
     if (key === 'find') this.search();
     else this.lightOff();
     if (key === 'num') this.num.run();
+    if (this.onTab) this.onTab(key);
   }
 
   // 찾기 열기(Ctrl+F) — replace 면 바꿀 글 칸에(Ctrl+H). 덱 화면에서 눌렀고(fromDeck) 고른 짧은 글이 있으면 그 글을 찾는다 —

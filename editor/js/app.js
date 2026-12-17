@@ -15,6 +15,7 @@ import { LAYOUTS, makeSlide } from './layouts.js';
 import { deckStyles } from './master.js';
 import { Master } from './masterui.js';
 import { PageLayout } from './pageui.js';
+import { Requests } from './requests.js';
 import { Pictures } from './picui.js';
 import { Painter } from './painter.js';
 import { Pick } from './pick.js';
@@ -83,6 +84,7 @@ let painter = null;
 let textOps = null;
 let shapes = null;
 let side = null;
+let reqs = null;                 // 왼쪽 칸의 수정 요청 탭(requests.js)
 let notesPending = null;
 let saving = false;
 let msgTimer = 0;
@@ -163,6 +165,7 @@ function refresh() {
   els.save.textContent = saving ? '저장하는 중…' : '저장';
   els.versions.disabled = saving;       // 저장하는 사이 다른 판으로 떠나면 저장이 끊긴다
   document.title = `${dirty ? '● ' : ''}${source.title} — 덱 편집`;
+  if (reqs) reqs.onDirty();
   draftSoon();
 }
 
@@ -314,6 +317,7 @@ function go(i, focusToc) {
   if (boxes) boxes.update();
   refresh();
   if (side) side.onSlide();                // 찾기·색인 탭이면 이 장의 그 말을 형광으로
+  if (reqs) reqs.onSlide();                // 수정 요청 탭이면 이 장의 요청을
 }
 
 /* ---------- 고른 상자의 자리·크기 칸 */
@@ -344,6 +348,7 @@ function rerender(i, focusToc) {
   settle();
   if (layout) layout.sync();               // 장마다의 쪽 레이아웃(쪽 번호 등)을 지금 차례로 — 설정에서 다시 그리는 것이라 기록하지 않는다
   toc.render();
+  if (reqs) reqs.mark();                   // 차례를 새로 그렸다 — 기다리는 수정 요청이 있는 장의 표시를 다시
   if (side) side.changed();                // 덱이 바뀌었다 — 색인·찾기 결과를 다시
   go(i, focusToc);
 }
@@ -550,9 +555,12 @@ function flushNotes() {
 
 const editedName = () => `${String(source.fileName).replace(/\.html?$/i, '') || '발표자료'}_편집본.html`;
 
-function askToken(error) {
+// opts: {title, go} — 창 제목·단추 글(수정 요청 보내기 등). 주지 않으면 저장.
+function askToken(error, opts = {}) {
   return new Promise((resolve) => {
     const dlg = els.tokenDlg;
+    $('tokenTitle').textContent = opts.title || 'GitHub 토큰으로 저장';
+    $('tokenGo').textContent = opts.go || '저장';
     els.tokenErr.textContent = error || '';
     els.tokenErr.hidden = !error;
     els.tokenNew.href = source.tokenUrl;
@@ -937,7 +945,7 @@ function bind() {
       const inMaster = $('masterDlg').open && (loose || (t instanceof Element && t.closest('#masterDlg')));
       // 쪽 레이아웃 창은 글 칸(꼬리말 글·그림 설명)·숫자 칸 안이 아니면 편집기의 되돌리기
       const inPage = $('pageDlg').open && (loose || (t instanceof Element && t.closest('#pageDlg')));
-      const inPanel = t instanceof Element && t.closest('#sideTabs, #panIdx, #panFind, #panNum');
+      const inPanel = t instanceof Element && t.closest('#sideTabs, #panIdx, #panFind, #panNum, #panReq');
       const otherDialog = Array.from(document.querySelectorAll('dialog[open]')).some((d) => d.id !== 'masterDlg' && d.id !== 'pageDlg');
       if (k === 's' ? !otherDialog : (inFmt || (inMaster && !num) || (inPage && !typing) || (inPanel && !typing))) {
         onKey(e, false, false);
@@ -946,7 +954,8 @@ function bind() {
     }
     if (document.querySelector('dialog[open]')) return;                                 // 창이 열린 동안 덱 키는 쉰다
     if (findKey(e, false)) return;                                                      // 찾기 칸 안에서도 Ctrl+F·H
-    if (t instanceof Element && t.closest('#sideTabs, #panIdx, #panFind, #panNum') && !mod) return;   // 색인·찾기·숫자 칸의 키는 그 칸의 것
+    if (t instanceof Element && t.closest('#sideTabs, #panIdx, #panFind, #panNum, #panReq') && !mod) return;   // 색인·찾기·숫자·요청 칸의 키는 그 칸의 것
+    if (t instanceof HTMLTextAreaElement && t.closest('#panReq')) return;                // 요청 글 칸의 Ctrl+Z·C·V·B 등은 그 칸의 것
     if (t instanceof HTMLInputElement || t instanceof HTMLSelectElement || (t instanceof Element && t.closest('dialog'))) return;
     if (t instanceof Element && t.closest('#toc') && !e.ctrlKey && !e.metaKey) return;   // 차례는 제 키를 쓴다
     if (t instanceof Element && t.closest('#layMenu, [role="menu"]') && !e.ctrlKey && !e.metaKey) return;   // 펼침 메뉴도
@@ -1046,6 +1055,7 @@ async function boot() {
       if (boxes) boxes.update();
       if (painter) painter.update();
       if (shapes) shapes.update();
+      if (reqs) reqs.onSelect();
     },
     onPlace: () => {
       showBox();
@@ -1105,8 +1115,15 @@ async function boot() {
   side = new Side({
     model, msg, settle, go: (i) => go(i), change: (fn) => canvas.change(fn), commitSlides,
     pushOp: (op) => { hist.push([op]); refresh(); },
+    onTab: (key) => { if (reqs) reqs.onTab(key === 'req'); },
   });
   side.attach();
+  // 수정 요청 — 지금 장(또는 덱 전체)을 어떻게 고칠지 글로 적어 보내면 클로디가 저장된 덱을 고친다
+  reqs = new Requests({
+    source, model, msg, askToken, isDirty, go: (i) => go(i), showTab: (focus) => side.show('req', focus),
+    picked: () => (pick.boxes.length === 1 ? pick.boxes[0].textContent || '' : ''),
+  });
+  reqs.attach();
   // 판 기록 — 임시 저장본·저장소의 판·이 PC 의 저장 전 판을 골라 다시 연다
   // 떠나기 전에 지금 고침을 임시 저장본으로 꼭 다시 쓴다 — 떠나도 되면(남겼거나 남길 고침이 없거나, 버리기로 했으면) true.
   // 남기지 못했으면 false — 판 기록 창이 고침이 사라진다고 알리고 다시 묻는다. 버리기로 했으면 남기기를 기다리지 않는다.
@@ -1144,6 +1161,7 @@ async function boot() {
   }
   els.loading.hidden = true;
   els.app.classList.add('ready');
+  reqs.load(true);                       // 기다리는 수정 요청 수를 탭에 — 못 읽어도(오프라인 등) 편집은 그대로
   // 시험용 손잡이 — 토큰 등 저장소 정보는 내놓지 않는다
   window.__hse = Object.freeze({
     state: () => ({

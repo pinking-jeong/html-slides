@@ -25,6 +25,7 @@
   <div class="acts" role="toolbar" aria-label="편집">
     <button class="btn ghost" type="button" id="undo" title="되돌리기 (Ctrl+Z)" disabled>되돌리기</button>
     <button class="btn ghost" type="button" id="redo" title="다시 하기 (Ctrl+Y)" disabled>다시 하기</button>
+    <button class="btn ghost" type="button" id="reqOpen" title="수정 요청 — 지금 장(또는 덱 전체)을 어떻게 고칠지 글로 적어 보내면 클로디가 덱을 고칩니다">수정 요청<span class="req-n" id="reqOpenN" hidden></span></button>
     <button class="btn ghost" type="button" id="versions" title="이 덱의 이전 판 — 임시 저장본·저장한 판을 골라 다시 엽니다">판 기록</button>
     <a class="btn ghost" id="present" href="#" target="_blank" rel="noopener" title="저장된 판을 새 탭에서 발표 화면으로 엽니다">발표로 보기</a>
     <a class="btn ghost" id="presenter" href="#" target="_blank" rel="noopener" hidden title="저장된 판을 발표자 보기로 엽니다 — 노트·다음 장·시간을 보며 청중 화면을 넘깁니다">발표자 보기</a>
@@ -35,12 +36,13 @@
 </header>
 
 <main class="layout" id="app">
-  <aside class="side" aria-label="차례·색인·찾기·숫자">
+  <aside class="side" aria-label="차례·색인·찾기·숫자·수정 요청">
     <div class="side-tabs" id="sideTabs" role="tablist" aria-label="왼쪽 칸">
       <button type="button" class="stab" role="tab" id="tabToc" aria-controls="panToc" aria-selected="true">차례</button>
       <button type="button" class="stab" role="tab" id="tabIdx" aria-controls="panIdx" aria-selected="false" tabindex="-1">색인</button>
       <button type="button" class="stab" role="tab" id="tabFind" aria-controls="panFind" aria-selected="false" tabindex="-1" title="찾기·바꾸기 (Ctrl+F · Ctrl+H)">찾기</button>
       <button type="button" class="stab" role="tab" id="tabNum" aria-controls="panNum" aria-selected="false" tabindex="-1" title="숫자 감사 — 장마다 다른 값·표의 합·표기 섞임">숫자</button>
+      <button type="button" class="stab" role="tab" id="tabReq" aria-controls="panReq" aria-selected="false" tabindex="-1" title="수정 요청 — 고칠 내용을 글로 적어 보내면 클로디가 덱을 고칩니다">요청<span class="req-n" id="reqCount" hidden></span></button>
       <span class="count" id="count"></span>
     </div>
     <div class="pan" id="panToc" role="tabpanel" aria-labelledby="tabToc">
@@ -92,6 +94,41 @@
         <div class="find-row"><button class="btn small" type="button" id="numRun">다시 살피기</button></div>
       </div>
       <div class="idx" id="numList" tabindex="-1" aria-label="숫자 감사 — 살펴볼 곳"></div>
+    </div>
+    <div class="pan" id="panReq" role="tabpanel" aria-labelledby="tabReq" hidden>
+      <form class="pan-tools req-form" id="reqForm">
+        <div class="req-head">
+          <button type="button" class="req-nav" id="reqPrev" title="앞 장으로" aria-label="앞 장으로">‹</button>
+          <p class="req-where" id="reqWhere"></p>
+          <button type="button" class="req-nav" id="reqNext" title="다음 장으로" aria-label="다음 장으로">›</button>
+        </div>
+        <div class="req-scope" role="radiogroup" aria-label="고칠 범위">
+          <label><input type="radio" name="reqScope" id="reqScopeSlide" value="slide" checked> 이 장만</label>
+          <label><input type="radio" name="reqScope" id="reqScopeDeck" value="deck"> 덱 전체</label>
+        </div>
+        <textarea id="reqText" rows="5" maxlength="2000" spellcheck="false" aria-label="수정 요청 — 어떻게 고칠지 적으세요"></textarea>
+        <label class="req-pick" id="reqPickRow" hidden><input type="checkbox" id="reqPick" checked> <span id="reqPickText"></span></label>
+        <p class="req-warn" id="reqDirty" hidden>저장하지 않은 고침이 있습니다 — 클로디는 저장된 판을 고치니 먼저 저장하세요.</p>
+        <div class="find-row">
+          <button class="btn small primary" type="button" id="reqSend" title="요청 보내기 (Ctrl+Enter)">보내기</button>
+          <button class="btn small" type="button" id="reqCancel" hidden>그만두기</button>
+          <button class="btn small" type="button" id="reqCopy" title="토큰 없이 전하기 — 요청을 글로 복사해 클로디와의 대화에 붙여 넣습니다">글로 복사</button>
+          <span class="find-pos" id="reqLeft" aria-live="polite"></span>
+        </div>
+        <p class="req-note" id="reqNote"></p>
+      </form>
+      <p class="req-stale" id="reqStale" hidden>편집기를 연 뒤에 클로디가 덱을 고쳤습니다 — 다시 열어야 고친 판이 보입니다.
+        <button type="button" class="btn small" id="reqReload">편집기 다시 열기</button></p>
+      <div class="req-bar">
+        <span class="req-filter" role="group" aria-label="보이는 요청">
+          <button type="button" class="req-f" id="reqShowSlide" aria-pressed="true">이 장 0</button>
+          <button type="button" class="req-f" id="reqShowAll" aria-pressed="false">전체 0</button>
+        </span>
+        <button type="button" class="req-b" id="reqClear" title="고친 요청을 목록에서 지웁니다" hidden>끝난 것 지우기</button>
+        <button type="button" class="req-b" id="reqRefresh" title="보낸 요청과 클로디의 답을 다시 읽습니다">새로 고침</button>
+      </div>
+      <p class="req-state" id="reqState" role="status" aria-live="polite"></p>
+      <ol class="req-list" id="reqList" tabindex="-1" aria-label="보낸 요청"></ol>
     </div>
   </aside>
 
@@ -288,7 +325,7 @@
   <form id="tokenForm" method="dialog">
     <h2 id="tokenTitle">GitHub 토큰으로 저장</h2>
     <p class="dlg-err" id="tokenErr" hidden></p>
-    <p>저장은 저장소에 커밋하는 일이라 저장소 주인의 토큰이 필요합니다. 토큰은 이 페이지가 열려 있는 동안 메모리에만 두고 어디에도 적지 않습니다.</p>
+    <p>저장·수정 요청은 저장소에 커밋하는 일이라 저장소 주인의 토큰이 필요합니다. 토큰은 이 페이지가 열려 있는 동안 메모리에만 두고 어디에도 적지 않습니다.</p>
     <label class="field">
       <span>Fine-grained 토큰(이 저장소만 · Contents 읽기·쓰기)</span>
       <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">

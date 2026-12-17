@@ -364,16 +364,16 @@ a { color: var(--accent); }
 .dlg .v-ask p { margin: 0 0 8px; font-weight: 600; }
 #picList .p-thumb { width: 64px; height: 36px; }
 
-/* ---------- 왼쪽 칸 탭: 차례 · 색인 · 찾기 */
-.side-tabs { display: flex; align-items: center; gap: 2px; padding: 6px 10px 0; border-bottom: 1px solid var(--line); }
+/* ---------- 왼쪽 칸 탭: 차례 · 색인 · 찾기 · 숫자 · 요청 — 다섯이 260px 칸 한 줄에 들어가게 좁게 */
+.side-tabs { display: flex; align-items: center; gap: 1px; padding: 6px 8px 0; border-bottom: 1px solid var(--line); }
 .stab {
-  padding: 7px 10px 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted);
-  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  flex: none; padding: 7px 6px 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted);
+  font: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
 }
 .stab:hover { color: var(--ink); }
 .stab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .stab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px 6px 0 0; }
-.side-tabs .count { margin-left: auto; }
+.side-tabs .count { flex: 0 1 auto; min-width: 0; margin-left: auto; padding-left: 4px; overflow: hidden; white-space: nowrap; }
 .pan { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .pan-tools { display: grid; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .pan-tools input[type="search"], .pan-tools input[type="text"], .idx-add input {
@@ -479,6 +479,79 @@ a { color: var(--accent); }
 }
 .menu .menu-swatches [role="menuitem"].on { outline: 2px solid var(--accent); outline-offset: 1px; }
 .fmt select.fspacing { max-width: 96px; }
+
+/* ---------- 수정 요청 탭 — 고칠 내용을 글로 적어 보내면 클로디가 고친다(requests.js) */
+.req-n {
+  display: inline-block; min-width: 16px; margin-left: 4px; padding: 0 4px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; line-height: 16px; text-align: center;
+  font-variant-numeric: tabular-nums; vertical-align: 1px;
+}
+.req-n[hidden] { display: none; }
+.toc li[data-req] .n::before { content: "\25CF"; margin-right: 2px; color: var(--accent); font-size: 7px; vertical-align: 2px; }
+.req-form { gap: 8px; }
+.req-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.req-where { flex: 1; min-width: 0; margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-nav {
+  flex: none; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line2); border-radius: 6px; background: var(--surface);
+  color: var(--ink2); font: inherit; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.req-nav:hover:not(:disabled) { border-color: var(--accent-line); background: var(--accent-soft); }
+.req-nav:disabled { opacity: .4; cursor: default; }
+.req-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.req-scope { display: flex; gap: 14px; font-size: 13px; color: var(--ink2); }
+.req-scope label, .req-pick { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.req-form textarea {
+  width: 100%; min-height: 96px; max-height: 40vh; padding: 8px 10px; resize: vertical;
+  border: 1px solid var(--line2); border-radius: 8px; background: var(--surface2); color: var(--ink);
+  font: inherit; font-size: 13.5px; line-height: 1.55;
+}
+.req-pick { font-size: 12px; color: var(--ink2); min-width: 0; }
+.req-pick span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-warn, .req-stale {
+  margin: 0; padding: 6px 8px; border: 1px solid var(--warn-line); border-radius: 8px;
+  background: var(--warn-bg); color: var(--warn-ink); font-size: 12px;
+}
+.req-stale { margin: 8px 12px 0; display: grid; gap: 6px; justify-items: start; }
+.req-warn[hidden], .req-stale[hidden] { display: none; }
+.req-note { margin: 0; font-size: 12px; color: var(--muted); }
+.req-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px 4px; }
+.req-filter { display: inline-flex; margin-right: auto; border: 1px solid var(--line2); border-radius: 7px; overflow: hidden; }
+.req-f {
+  padding: 3px 9px; border: 0; background: var(--surface); color: var(--ink2); font: inherit; font-size: 12px; cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.req-f + .req-f { border-left: 1px solid var(--line2); }
+.req-f[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.req-b {
+  padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: var(--accent); font: inherit; font-size: 12px;
+  cursor: pointer; white-space: nowrap;
+}
+.req-b:hover:not(:disabled) { background: var(--accent-soft); }
+.req-b:disabled { opacity: .45; cursor: default; }
+.req-b.sure { background: var(--err); color: #FFFFFF; }
+.req-b.sure:hover:not(:disabled) { background: var(--err); }
+.req-f:focus-visible, .req-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.req-state { margin: 0; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+.req-state:empty { display: none; }
+.req-state.err { color: var(--err); }
+.req-list { list-style: none; margin: 0; padding: 4px 10px 12px; overflow: auto; flex: 1; min-height: 0; display: grid; align-content: start; gap: 6px; }
+.req-list:focus { outline: none; }
+.req { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface2); }
+.req.editing { border-color: var(--accent); }
+.req[data-status="done"] { background: transparent; }
+.req-h { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.req-wh { font-size: 12px; font-weight: 700; color: var(--ink2); white-space: nowrap; }
+.req-t { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-st { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; border: 1px solid var(--line2); color: var(--ink2); }
+.req-st.done { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+.req-st.hold { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn-ink); }
+.req-x, .req-pk, .req-re { margin: 0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.req-pk { font-size: 12px; color: var(--muted); }
+.req-re { padding: 6px 8px; border-radius: 7px; background: var(--accent-soft); color: var(--ink); }
+.req-re b { color: var(--accent); }
+.req-acts { display: flex; align-items: center; gap: 2px; }
+.req-at { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.req-acts .req-at { margin-right: auto; }
 
 /* ---------- 좁은 화면: 차례를 위로 */
 @media (max-width: 760px) {
