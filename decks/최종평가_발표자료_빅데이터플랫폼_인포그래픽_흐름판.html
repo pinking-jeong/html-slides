@@ -110,20 +110,24 @@ body.laser-on,body.laser-on .slide *{cursor:none!important}
 .pop-in{position:absolute;left:0;top:var(--dy,0px);width:960px;height:720px}
 
 /* 연구개발비 표: 숫자 입력·저장(마우스를 움직이거나 입력하는 동안만 보인다) */
-.bt{position:absolute;left:calc(49px*var(--s));top:calc(127px*var(--s));display:none;align-items:center;gap:6px;transform:scale(var(--s));transform-origin:0 0;
+.bt2{left:calc(97px*var(--s));top:calc(428px*var(--s))}
+.bt{left:calc(49px*var(--s));top:calc(127px*var(--s))}
+.bt,.bt2{position:absolute;display:none;align-items:center;gap:6px;transform:scale(var(--s));transform-origin:0 0;
   white-space:nowrap;z-index:5}
-body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:hover{display:flex}
-.bt button{all:unset;box-sizing:border-box;cursor:pointer;height:28px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:600;line-height:26px;
+body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:hover,
+body.ui .cov-here .bt2,.cov-here .bt2.on,.cov-here .bt2:focus-within,.cov-here .bt2:hover{display:flex}
+:is(.bt,.bt2) button{all:unset;box-sizing:border-box;cursor:pointer;height:28px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:600;line-height:26px;
   background:#fff;color:var(--navy);border:1px solid var(--navy)}
-.bt button.pri{background:var(--navy);color:#fff}
-.bt button:hover{filter:brightness(1.12);background:#eaf4fb}
-.bt button.pri:hover{background:var(--blue)}
-.bt button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.bt-msg{margin-left:6px;font-size:12.5px;font-weight:500;color:#595959}
+:is(.bt,.bt2) button.pri{background:var(--navy);color:#fff}
+:is(.bt,.bt2) button:hover{filter:brightness(1.12);background:#eaf4fb}
+:is(.bt,.bt2) button.pri:hover{background:var(--blue)}
+:is(.bt,.bt2) button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.bt-msg,.bt-m2{margin-left:6px;font-size:12.5px;font-weight:500;color:#595959}
 .tb.bud-on td[data-b]{cursor:text;box-shadow:inset 0 0 0 1.5px rgba(87,173,229,.55)!important}
 .tb.bud-on td[data-b][data-a]{background:#f5f7f9}
 .tb.bud-on td[data-b]:focus-within{box-shadow:inset 0 0 0 2.5px var(--blue)!important;background:#fffbe8}
 .tb.bud-on td[data-b] .pp{outline:none;min-height:1em}
+.el.ed-on .pp{width:max-content;min-width:7em;padding:0 8px;margin:0 -8px;border-radius:6px;outline:2.5px solid var(--blue);background:#fffbe8;cursor:text}
 
 /* 그림 크게 보기 */
 .zoom{position:fixed;inset:0;background:rgba(10,20,32,.88);z-index:40;cursor:zoom-out}
@@ -186,7 +190,7 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
   .slide{display:block!important;position:relative;inset:auto;width:960px;height:720px;break-after:page;page-break-after:always;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .slide:last-child{break-after:auto;page-break-after:auto}
-  .controls,.prog,.notes,.toc,.ov,.zoom,.demo,.laser,.sr,.pw,.bt{display:none!important}
+  .controls,.prog,.notes,.toc,.ov,.zoom,.demo,.laser,.sr,.pw,.bt,.bt2{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.controls,.prog,.prog .seg i{transition:none}}
 
@@ -198,7 +202,7 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
 </head>
 <body>
 <div id="deck" lang="ko"><div class="viewport"><div class="stage-wrap"><div class="stage" id="stage">
-<section class="slide s-cover on" data-i="1" data-key="cover" data-title="표지" aria-label="1. 표지"><div class="el tx" style="left:91.33px;top:103.33px;width:374.4px;height:37.87px;border-radius:18.93px;background:#175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:22.67px;line-height:27.47px;color:#FFFFFF;text-align:center">2026년 원자력안전연구</p></div></div><div class="el tx" data-name="title" style="left:91.87px;top:151.87px;width:800px;height:109.87px"><div class="tin"><p class="pp" style="font-size:45.33px;line-height:54.94px;font-weight:700;color:#175090">인공지능 기반 주변국 핵활동</p><p class="pp" style="font-size:45.33px;line-height:54.94px;font-weight:700;color:#175090">빅데이터 플랫폼 개발</p></div></div><div class="el tx" style="left:96.67px;top:285.33px;width:178.07px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap;letter-spacing:4.93px">주관연구기관</p></div></div><div class="el tx" style="left:269.81px;top:285.33px;width:586.67px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">: 한국원자력통제기술원</p></div></div><div class="el tx" style="left:96.67px;top:325.73px;width:173.15px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">주관연구책임자</p></div></div><div class="el tx" style="left:269.81px;top:325.73px;width:586.67px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">: 정  연  홍</p></div></div><div class="el tx" style="left:97.33px;top:380.67px;width:586.67px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">2027. 00. 00. (00)</p></div></div></section>
+<section class="slide s-cover on" data-i="1" data-key="cover" data-title="표지" aria-label="1. 표지"><div class="el tx" style="left:91.33px;top:103.33px;width:374.4px;height:37.87px;border-radius:18.93px;background:#175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:22.67px;line-height:27.47px;color:#FFFFFF;text-align:center">2026년 원자력안전연구</p></div></div><div class="el tx" data-name="title" style="left:91.87px;top:151.87px;width:800px;height:109.87px"><div class="tin"><p class="pp" style="font-size:45.33px;line-height:54.94px;font-weight:700;color:#175090">인공지능 기반 주변국 핵활동</p><p class="pp" style="font-size:45.33px;line-height:54.94px;font-weight:700;color:#175090">빅데이터 플랫폼 개발</p></div></div><div class="el tx" style="left:96.67px;top:285.33px;width:178.07px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap;letter-spacing:4.93px">주관연구기관</p></div></div><div class="el tx" style="left:269.81px;top:285.33px;width:586.67px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">: 한국원자력통제기술원</p></div></div><div class="el tx" style="left:96.67px;top:325.73px;width:173.15px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">주관연구책임자</p></div></div><div class="el tx" style="left:269.81px;top:325.73px;width:586.67px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">: 정  연  홍</p></div></div><div class="el tx" data-edit="final-2026-cover-date" style="left:97.33px;top:380.67px;width:586.67px;height:33.87px"><div class="tin"><p class="pp" style="font-size:28px;line-height:33.94px;font-weight:600;color:#175090;white-space:nowrap">2027.01.15.(금)</p></div></div></section>
 <section class="slide s-toc" data-i="2" data-key="toc" data-title="목차" aria-label="2. 목차"><div class="el tx" data-name="title" style="left:213.33px;top:62.4px;width:533.33px;height:77.6px"><div class="tin"><p class="pp" style="font-size:64px;line-height:77.57px;font-weight:700;color:#175090;text-align:center;white-space:nowrap">목 차</p></div></div><div class="el tx" style="left:115.47px;top:159.73px;width:59.07px;height:61.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:42.67px;line-height:49.07px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:-4px;text-align:center;white-space:nowrap"><span style="color:#A6A6A6">0</span>1</p></div></div><div class="el tx" style="left:186.27px;top:174.13px;width:640px;height:38.8px"><div class="tin"><p class="pp" style="font-size:32px;line-height:38.78px;font-weight:700;white-space:nowrap">연구목표</p></div></div><svg class="el" data-name="deckops:line" style="left:126.06px;top:207.06px;width:720.14px;height:12.27px" viewBox="0 0 720.14 12.27"><line x1="1.67" y1="6.14" x2="718.47" y2="6.14" stroke="#7F7F7F" stroke-width="1.33" stroke-linecap="round"></line></svg><div class="el tx" style="left:115.47px;top:226.8px;width:59.07px;height:61.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:42.67px;line-height:49.07px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:-4px;text-align:center;white-space:nowrap"><span style="color:#A6A6A6">0</span>2</p></div></div><div class="el tx" style="left:186.27px;top:241.2px;width:640px;height:38.8px"><div class="tin"><p class="pp" style="font-size:32px;line-height:38.78px;font-weight:700;white-space:nowrap">연구과제 로드맵</p></div></div><svg class="el" data-name="deckops:line" style="left:126.06px;top:274.13px;width:720.14px;height:12.27px" viewBox="0 0 720.14 12.27"><line x1="1.67" y1="6.14" x2="718.47" y2="6.14" stroke="#7F7F7F" stroke-width="1.33" stroke-linecap="round"></line></svg><div class="el tx" style="left:115.47px;top:293.87px;width:59.07px;height:61.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:42.67px;line-height:49.07px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:-4px;text-align:center;white-space:nowrap"><span style="color:#A6A6A6">0</span>3</p></div></div><div class="el tx" style="left:186.27px;top:308.27px;width:640px;height:38.8px"><div class="tin"><p class="pp" style="font-size:32px;line-height:38.78px;font-weight:700;white-space:nowrap">주요 연구실적</p></div></div><svg class="el" data-name="deckops:line" style="left:126.06px;top:341.2px;width:720.14px;height:12.27px" viewBox="0 0 720.14 12.27"><line x1="1.67" y1="6.14" x2="718.47" y2="6.14" stroke="#7F7F7F" stroke-width="1.33" stroke-linecap="round"></line></svg><div class="el tx" style="left:115.47px;top:361.07px;width:59.07px;height:61.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:42.67px;line-height:49.07px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:-4px;text-align:center;white-space:nowrap"><span style="color:#A6A6A6">0</span>4</p></div></div><div class="el tx" style="left:186.27px;top:375.47px;width:640px;height:38.8px"><div class="tin"><p class="pp" style="font-size:32px;line-height:38.78px;font-weight:700;white-space:nowrap">세부 연구목표별 주요성과</p></div></div><svg class="el" data-name="deckops:line" style="left:126.06px;top:408.4px;width:720.14px;height:12.27px" viewBox="0 0 720.14 12.27"><line x1="1.67" y1="6.14" x2="718.47" y2="6.14" stroke="#7F7F7F" stroke-width="1.33" stroke-linecap="round"></line></svg><div class="el tx" style="left:115.47px;top:428.13px;width:59.07px;height:61.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:42.67px;line-height:49.07px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:-4px;text-align:center;white-space:nowrap"><span style="color:#A6A6A6">0</span>5</p></div></div><div class="el tx" style="left:186.27px;top:442.53px;width:640px;height:38.8px"><div class="tin"><p class="pp" style="font-size:32px;line-height:38.78px;font-weight:700;white-space:nowrap">2026년 연구개발비 집행 실적</p></div></div><svg class="el" data-name="deckops:line" style="left:126.06px;top:475.47px;width:720.14px;height:12.27px" viewBox="0 0 720.14 12.27"><line x1="1.67" y1="6.14" x2="718.47" y2="6.14" stroke="#7F7F7F" stroke-width="1.33" stroke-linecap="round"></line></svg><div class="el tx" style="left:115.47px;top:495.2px;width:59.07px;height:61.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:42.67px;line-height:49.07px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:-4px;text-align:center;white-space:nowrap"><span style="color:#A6A6A6">0</span>6</p></div></div><div class="el tx" style="left:186.27px;top:509.6px;width:640px;height:38.8px"><div class="tin"><p class="pp" style="font-size:32px;line-height:38.78px;font-weight:700;white-space:nowrap">연구성과의 규제활용 방안</p></div></div><svg class="el" data-name="deckops:line" style="left:126.06px;top:542.53px;width:720.14px;height:12.27px" viewBox="0 0 720.14 12.27"><line x1="1.67" y1="6.14" x2="718.47" y2="6.14" stroke="#7F7F7F" stroke-width="1.33" stroke-linecap="round"></line></svg><div class="el tx" data-name="go:apx" style="left:186.27px;top:565.33px;width:640px;height:29.33px;justify-content:center"><div class="tin"><p class="pp" style="font-size:21.33px;line-height:25.86px;font-weight:600;color:#595959">부록   연구실적 상세 (흐름 순서로 묶은 장)</p></div></div></section>
 <section class="slide s-content" data-i="3" data-key="why" data-title="왜 필요한가: 흩어진 정보를 판단의 근거로" aria-label="3. 왜 필요한가: 흩어진 정보를 판단의 근거로"><div class="el tx" data-name="kicker" style="left:25.33px;top:35.07px;width:50.13px;height:45.2px"><div class="tin"><p class="pp" style="font-size:37.33px;line-height:45.25px;font-weight:800;color:#FFFFFF;text-align:center;white-space:nowrap">01</p></div></div><div class="el tx" data-name="title" style="left:119.33px;top:35.07px;width:800px;height:45.2px"><div class="tin"><p class="pp" style="font-size:37.33px;line-height:45.25px;font-weight:700;color:#175090;white-space:nowrap">연구목표</p></div></div><svg class="el" style="left:49.2px;top:140.62px;width:23px;height:21.22px" viewBox="0 0 1070943 987334" preserveAspectRatio="none" aria-hidden="true"><path fill="#0070BC" d="M1048655 435886C1048655 435886 1048655 435886 1048655 435886C1039892 425599 1029795 416551 1019318 409693C999315 396072 979599 387976 964644 382451C935212 371593 903875 363592 863298 356638C849201 354257 834723 352066 819864 350161C831294 329873 841772 310252 851392 291011C870442 253006 884063 220145 894350 187570C901208 165853 905780 145850 908161 125848C909590 111846 909780 100416 908828 88605C908256 81271 906828 73651 904542 65173C904256 64316 904065 63364 903780 62506C902160 57744 900255 53077 898350 48981C897874 47933 897303 46885 896731 45933L893493 40218C893016 39456 892540 38599 892064 37837C877014 15548 853202 2118 824817 213C805196 -1025 789765 3356 777097 7738C752999 16120 733568 28502 717756 39551C683847 63268 655558 90605 632317 114227C596694 150422 564690 188427 535067 225765C505539 188617 473631 150613 438198 114513C415052 90891 386763 63459 352854 39742C337042 28693 317706 16310 293513 7928C280940 3547 265509 -740 245888 403C233791 1070 222171 4118 211788 9166C205788 12024 199596 16120 192548 22216C191500 23168 190452 24121 189500 25168L184833 30217C183785 31360 182737 32598 181785 33931C173403 45552 170545 52696 167688 60792L167021 62602C166640 63649 166354 64602 166068 65650C163878 73936 162449 81747 161877 88795C160639 104035 161592 117370 162544 126514C164830 145945 169307 165948 176165 187570C186452 220240 200073 253197 219027 291202C228648 310442 239030 330064 250460 350257C186261 358448 135874 370164 97488 385785C62817 399501 36909 416932 20526 437601C14811 444554 11001 451698 8430 456937C4810 464366 2810 472272 1667 477606C1381 478939 1095 480273 1000 481606L333 487417C238 488274 143 489036 143 489893L143 491798C-48 493417 -48 494941 143 496465C905 515801 8239 534756 20336 549424C36814 570284 62817 587810 97298 601431C135874 617052 186357 628768 250555 636864C212455 704587 186547 762403 173307 808981C163116 843652 159306 874227 161877 899944C162354 906326 163592 911660 164449 915661L164925 917947C165211 919185 165497 920328 165783 921566C168069 928900 170926 935377 172355 938616C172831 939568 173307 940616 173879 941569L177117 947093C177498 947665 177784 948236 178165 948903L179213 950427C179689 951189 180261 951951 180832 952713C181975 954237 185404 958428 191595 964619C192357 965286 193119 966048 193881 966619C200454 972144 218361 985098 244078 987003C246459 987193 248745 987193 251031 987193C288655 987193 322183 968048 344567 953380C397621 918613 457914 858130 534210 762880C534495 762499 534781 762118 535067 761832L536400 763546C612600 858415 672894 918804 726043 953570C749856 969286 786146 989765 827199 987098C846725 985574 865394 977383 879777 964048C880443 963381 881110 962714 881777 962047L886254 957190C886825 956618 887397 955951 887873 955285L889206 953665C890445 952141 891588 950522 892540 948808L897588 940140C898255 938902 898922 937759 899493 936425C903113 928424 907590 915565 908923 900802C911685 874894 907875 844033 897588 809266C884253 762403 858155 704491 819960 636769C834819 634864 849297 632768 863394 630387C904065 623434 935307 615528 964644 604765C979694 599240 999506 591239 1018746 578095C1029986 570760 1040082 561807 1048941 551425C1054370 544948 1059228 537328 1063228 528660C1063704 527707 1064085 526660 1064466 525707C1066371 520564 1067895 515325 1069134 509896C1069419 508657 1069610 507419 1069800 506181L1070181 503133C1070181 503133 1070181 502371 1070277 501990L1070753 497132C1070848 495989 1070943 494846 1070943 493703C1070943 473320 1063133 452841 1049036 436077ZM704136 190713C730044 168234 755571 148803 779574 133372C784146 130515 788527 127943 792623 125657C790813 136135 788241 146612 785955 155756C777097 188427 764905 220431 754332 247006C742236 276724 728139 307489 711660 340636C697849 339874 684990 339303 672989 338922C655177 338160 637937 337684 619935 337303C611457 325777 602409 313776 592598 300727C629269 260341 666702 223479 704231 190808ZM290274 132991C314849 148803 340471 168234 366379 190618C403717 223003 441055 259674 477631 299965C467630 313300 458391 325587 449723 337303C414290 338065 385239 339112 358950 340446C342376 307489 328374 276724 316182 247006C306086 221669 293322 188522 284464 156232C281988 146707 279416 135944 277606 125562C281607 127753 285893 130229 290274 132991ZM140446 499037C136255 497132 132540 495322 129207 493608C132445 491893 136160 490084 140351 488274C180070 470748 239411 454270 305800 442363C312087 452174 318087 461413 323993 470272C329232 478177 334470 485893 339709 493513C326946 512467 315706 529422 305610 545043C239506 533041 180261 516563 140541 498942ZM464010 702015C464010 702015 463915 702110 463820 702205C398955 771262 333518 827840 284369 857368C282083 858701 279892 859939 277892 861082C278940 854701 280559 847271 282750 838699C295799 787359 323326 718207 359235 646198C385048 647532 414004 648484 449437 649246C458581 661724 468011 674297 477726 687156C472964 692490 468392 697348 464010 701920ZM494300 565141C477345 541614 461058 517611 445437 493417C449342 487321 453247 481416 457057 475606C468963 457699 481346 439887 494014 422361C521351 421504 549164 421504 576786 422361C589359 439696 601647 457413 613458 475225C617458 481225 621363 487226 625269 493417C609838 517516 593455 541519 576501 565045C548973 565903 521446 565903 494205 565045ZM786146 857368C737092 827840 671751 771166 606695 701729C602218 696967 597551 691918 592503 686489C601932 674011 611172 661629 620220 649342C638127 648961 655082 648580 672417 647818C684800 647437 697659 646865 711375 646103C747189 718017 774621 787168 787575 838699C787575 838699 787575 838699 787575 838699C789765 847176 791289 854605 792337 860987C790337 859844 788241 858701 786051 857368ZM924258 501704C900732 511324 873681 520183 841486 528660C817578 534756 792147 540280 764429 545233C754237 529517 742998 512563 730139 493513C735473 485797 740712 477987 746046 470081C751951 461223 757952 451984 764238 442268C792051 447221 817483 452555 841296 458651C873681 467128 900827 475891 923592 485226C930450 488179 936355 490941 941499 493703C936450 496370 930735 499037 924163 501895Z"></path></svg><div class="el tx" data-name="제목(1수준)" style="left:79.53px;top:134.4px;width:831.27px;height:32.32px"><div class="tin"><p class="pp" style="font-size:26.67px;line-height:32.32px;font-weight:700;color:#0070BC">왜 필요한가: 흩어진 정보를 판단의 근거로</p></div></div><div class="el tx" data-name="근거" style="left:49.2px;top:654.67px;width:861.6px;height:14.26px;justify-content:center"><div class="tin"><p class="pp" style="font-size:10.67px;line-height:12.93px;font-weight:400;color:#7F7F7F">근거 · 최종보고서 5쪽(연구개발 목적), 9쪽(연구개발의 필요성)</p></div></div><div class="el tx" style="left:49.2px;top:204.03px;width:424px;height:17.78px"><div class="tin"><p class="pp" style="font-size:14.67px;line-height:17.78px;font-weight:700;color:#595959">지금까지</p></div></div><div class="el tx" style="left:48.7px;top:230.19px;width:425px;height:91.67px;border-radius:8.5px;background:#FFFFFF;border:1px solid #BFBFBF"><div class="tin"></div></div><div class="el tx" style="left:62.53px;top:253.36px;width:45.33px;height:45.33px;border-radius:22.67px;background:#F2F2F2"><div class="tin"></div></div><svg class="el" style="left:77.58px;top:267.98px;width:15.23px;height:17.57px" viewBox="0 0 15.23 17.57" preserveAspectRatio="none" aria-hidden="true"><path d="M11.53 3.82L11.14 5.51L10.06 6.88L8.49 7.63L6.75 7.63L5.18 6.88L4.09 5.51L3.7 3.82L4.09 2.12L5.18 0.76L6.75 0L8.49 0L10.06 0.76L11.14 2.12ZM0 17.57L0.26 15.65L1.02 13.86L2.23 12.33L3.81 11.15L5.64 10.41L7.62 10.16L9.59 10.41L11.42 11.15L13 12.33L14.21 13.86L14.97 15.65L15.23 17.57" fill="none" stroke="#595959" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:121.2px;top:244.03px;width:338.67px;height:19.39px"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700">일부 전문가에게 흩어진 정보</p></div></div><div class="el tx" style="left:121.2px;top:267.36px;width:338.67px;height:33.94px"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.97px;font-weight:400;color:#595959">통합 분석체계가 없고, 과거의 정보가 현재 사건의 분석에 충분히 반영되지 못함</p></div></div><div class="el tx" style="left:48.7px;top:331.53px;width:425px;height:91.67px;border-radius:8.5px;background:#FFFFFF;border:1px solid #BFBFBF"><div class="tin"></div></div><div class="el tx" style="left:62.53px;top:354.69px;width:45.33px;height:45.33px;border-radius:22.67px;background:#F2F2F2"><div class="tin"></div></div><svg class="el" style="left:77.8px;top:366.78px;width:14.81px;height:21.16px" viewBox="0 0 14.81 21.16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L9.52 0L14.81 5.29L14.81 21.16L0 21.16ZM9.52 0L9.52 5.29L14.81 5.29M3.17 10.58L11.64 10.58M3.17 14.81L11.64 14.81" fill="none" stroke="#595959" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:121.2px;top:345.36px;width:338.67px;height:19.39px"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700">비정형·분산된 자료</p></div></div><div class="el tx" style="left:121.2px;top:368.69px;width:338.67px;height:16.97px"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.97px;font-weight:400;color:#595959">기고문·언론 발표에서 위성영상까지 형식과 보관처가 제각각</p></div></div><div class="el tx" style="left:48.7px;top:432.86px;width:425px;height:91.67px;border-radius:8.5px;background:#FFFFFF;border:1px solid #BFBFBF"><div class="tin"></div></div><div class="el tx" style="left:62.53px;top:456.03px;width:45.33px;height:45.33px;border-radius:22.67px;background:#F2F2F2"><div class="tin"></div></div><svg class="el" style="left:74.62px;top:469.17px;width:21.16px;height:18.51px" viewBox="0 0 21.16 18.51" preserveAspectRatio="none" aria-hidden="true"><path d="M10.58 0L21.16 18.51L0 18.51ZM10.58 6.88L10.58 12.16M10.58 15.02L10.58 15.34" fill="none" stroke="#595959" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:121.2px;top:446.69px;width:338.67px;height:19.39px"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700">왜곡되기 쉬운 민감 정보</p></div></div><div class="el tx" style="left:121.2px;top:470.03px;width:338.67px;height:16.97px"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.97px;font-weight:400;color:#595959">투명하게 공개되지 않아 많은 정보가 왜곡될 수 있음</p></div></div><div class="el tx" style="left:48.7px;top:534.19px;width:425px;height:91.67px;border-radius:8.5px;background:#FFFFFF;border:1px solid #BFBFBF"><div class="tin"></div></div><div class="el tx" style="left:62.53px;top:557.36px;width:45.33px;height:45.33px;border-radius:22.67px;background:#F2F2F2"><div class="tin"></div></div><svg class="el" style="left:76.53px;top:571.35px;width:18.19px;height:18.19px" viewBox="0 0 18.19 18.19" preserveAspectRatio="none" aria-hidden="true"><path d="M13.12 6.56L12.62 9.07L11.2 11.2L9.07 12.62L6.56 13.12L4.05 12.62L1.92 11.2L0.5 9.07L0 6.56L0.5 4.05L1.92 1.92L4.05 0.5L6.56 0L9.07 0.5L11.2 1.92L12.62 4.05ZM11.42 11.42L18.19 18.19" fill="none" stroke="#595959" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:121.2px;top:548.03px;width:338.67px;height:19.39px"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700">넓은 검증 대상과 은닉 가능성</p></div></div><div class="el tx" style="left:121.2px;top:571.36px;width:338.67px;height:33.94px"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.97px;font-weight:400;color:#595959">신고 정보 검증의 정확성·완결성을 위해 미신고 시설·활동의 검토가 필요</p></div></div><svg class="el" data-name="deckops:arrow" style="left:486.53px;top:418.69px;width:58.67px;height:18.67px" viewBox="0 0 58.67 18.67"><line x1="2.67" y1="9.34" x2="43.4" y2="9.34" stroke="#175090" stroke-width="3.33" stroke-linecap="round"></line><polygon fill="#175090" points="56,9.34 38,0.01 38,18.67"></polygon></svg><div class="el tx" style="left:555.87px;top:204.03px;width:354.93px;height:17.78px"><div class="tin"><p class="pp" style="font-size:14.67px;line-height:17.78px;font-weight:700;color:#0070BC">플랫폼으로</p></div></div><div class="el tx" style="left:555.87px;top:230.69px;width:354.93px;height:394.67px;border-radius:10.67px;background:#175090"><div class="tin"></div></div><div class="el tx" style="left:577.2px;top:252.03px;width:312.27px;height:24.24px"><div class="tin"><p class="pp" style="font-size:20px;line-height:24.24px;font-weight:700;color:#FFFFFF">주변국 핵활동 빅데이터 플랫폼</p></div></div><div class="el tx" style="left:577.2px;top:284.03px;width:312.27px;height:36.65px"><div class="tin"><p class="pp" style="font-size:14px;line-height:18.33px;font-weight:400;color:#D6E6F5">비정형·분산된 정보를 한곳에 등록·관리·검색하고 인공지능 분석으로 잇는다</p></div></div><div class="el tx" style="left:577.2px;top:370.69px;width:40px;height:40px;border-radius:20px;background:#FFFFFF"><div class="tin"></div></div><svg class="el" style="left:588.8px;top:382.29px;width:16.8px;height:16.8px" viewBox="0 0 16.8 16.8" preserveAspectRatio="none" aria-hidden="true"><path d="M16.8 8.4L16.39 11L15.2 13.34L13.34 15.2L11 16.39L8.4 16.8L5.8 16.39L3.46 15.2L1.6 13.34L0.41 11L0 8.4L0.41 5.8L1.6 3.46L3.46 1.6L5.8 0.41L8.4 0L11 0.41L13.34 1.6L15.2 3.46L16.39 5.8ZM4.2 8.77L7.28 11.85L12.69 5.41" fill="none" stroke="#175090" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:630.53px;top:373.36px;width:261.6px;height:19.51px"><div class="tin"><p class="pp" style="font-size:15.33px;line-height:19.51px;font-weight:600;color:#FFFFFF">새로운 핵활동 탐지인자 개발이 가능</p></div></div><div class="el tx" style="left:577.2px;top:450.69px;width:40px;height:40px;border-radius:20px;background:#FFFFFF"><div class="tin"></div></div><svg class="el" style="left:588.8px;top:462.29px;width:16.8px;height:16.8px" viewBox="0 0 16.8 16.8" preserveAspectRatio="none" aria-hidden="true"><path d="M16.8 8.4L16.39 11L15.2 13.34L13.34 15.2L11 16.39L8.4 16.8L5.8 16.39L3.46 15.2L1.6 13.34L0.41 11L0 8.4L0.41 5.8L1.6 3.46L3.46 1.6L5.8 0.41L8.4 0L11 0.41L13.34 1.6L15.2 3.46L16.39 5.8ZM4.2 8.77L7.28 11.85L12.69 5.41" fill="none" stroke="#175090" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:630.53px;top:453.36px;width:261.6px;height:39.03px"><div class="tin"><p class="pp" style="font-size:15.33px;line-height:19.51px;font-weight:600;color:#FFFFFF">다량의 학습데이터로 인공지능 접목이 용이</p></div></div><div class="el tx" style="left:577.2px;top:530.69px;width:40px;height:40px;border-radius:20px;background:#FFFFFF"><div class="tin"></div></div><svg class="el" style="left:588.8px;top:542.29px;width:16.8px;height:16.8px" viewBox="0 0 16.8 16.8" preserveAspectRatio="none" aria-hidden="true"><path d="M16.8 8.4L16.39 11L15.2 13.34L13.34 15.2L11 16.39L8.4 16.8L5.8 16.39L3.46 15.2L1.6 13.34L0.41 11L0 8.4L0.41 5.8L1.6 3.46L3.46 1.6L5.8 0.41L8.4 0L11 0.41L13.34 1.6L15.2 3.46L16.39 5.8ZM4.2 8.77L7.28 11.85L12.69 5.41" fill="none" stroke="#175090" stroke-width="1.73" stroke-linejoin="round" stroke-linecap="round"></path></svg><div class="el tx" style="left:630.53px;top:533.36px;width:261.6px;height:39.03px"><div class="tin"><p class="pp" style="font-size:15.33px;line-height:19.51px;font-weight:600;color:#FFFFFF">정책결정자의 의사결정 도구, 편향되지 않은 정보로 합리적 인식의 틀 제공</p></div></div><div class="el tx" data-name="pageno" style="left:400px;top:682.13px;width:160px;height:12.93px"><div class="tin"><p class="pp" style="font-size:10.67px;line-height:12.93px;font-weight:400;color:#7F7F7F;text-align:center">3 / 86</p></div></div></section>
 <section class="slide s-content" data-i="4" data-key="concept" data-title="플랫폼 = 주변국 핵활동 DB + 인공지능 기반 빅데이터 플랫폼" aria-label="4. 플랫폼 = 주변국 핵활동 DB + 인공지능 기반 빅데이터 플랫폼"><div class="el tx" data-name="kicker" style="left:25.33px;top:35.07px;width:50.13px;height:45.2px"><div class="tin"><p class="pp" style="font-size:37.33px;line-height:45.25px;font-weight:800;color:#FFFFFF;text-align:center;white-space:nowrap">01</p></div></div><div class="el tx" data-name="title" style="left:119.33px;top:35.07px;width:800px;height:45.2px"><div class="tin"><p class="pp" style="font-size:37.33px;line-height:45.25px;font-weight:700;color:#175090;white-space:nowrap">연구목표</p></div></div><svg class="el" style="left:49.2px;top:140.62px;width:23px;height:21.22px" viewBox="0 0 1070943 987334" preserveAspectRatio="none" aria-hidden="true"><path fill="#0070BC" d="M1048655 435886C1048655 435886 1048655 435886 1048655 435886C1039892 425599 1029795 416551 1019318 409693C999315 396072 979599 387976 964644 382451C935212 371593 903875 363592 863298 356638C849201 354257 834723 352066 819864 350161C831294 329873 841772 310252 851392 291011C870442 253006 884063 220145 894350 187570C901208 165853 905780 145850 908161 125848C909590 111846 909780 100416 908828 88605C908256 81271 906828 73651 904542 65173C904256 64316 904065 63364 903780 62506C902160 57744 900255 53077 898350 48981C897874 47933 897303 46885 896731 45933L893493 40218C893016 39456 892540 38599 892064 37837C877014 15548 853202 2118 824817 213C805196 -1025 789765 3356 777097 7738C752999 16120 733568 28502 717756 39551C683847 63268 655558 90605 632317 114227C596694 150422 564690 188427 535067 225765C505539 188617 473631 150613 438198 114513C415052 90891 386763 63459 352854 39742C337042 28693 317706 16310 293513 7928C280940 3547 265509 -740 245888 403C233791 1070 222171 4118 211788 9166C205788 12024 199596 16120 192548 22216C191500 23168 190452 24121 189500 25168L184833 30217C183785 31360 182737 32598 181785 33931C173403 45552 170545 52696 167688 60792L167021 62602C166640 63649 166354 64602 166068 65650C163878 73936 162449 81747 161877 88795C160639 104035 161592 117370 162544 126514C164830 145945 169307 165948 176165 187570C186452 220240 200073 253197 219027 291202C228648 310442 239030 330064 250460 350257C186261 358448 135874 370164 97488 385785C62817 399501 36909 416932 20526 437601C14811 444554 11001 451698 8430 456937C4810 464366 2810 472272 1667 477606C1381 478939 1095 480273 1000 481606L333 487417C238 488274 143 489036 143 489893L143 491798C-48 493417 -48 494941 143 496465C905 515801 8239 534756 20336 549424C36814 570284 62817 587810 97298 601431C135874 617052 186357 628768 250555 636864C212455 704587 186547 762403 173307 808981C163116 843652 159306 874227 161877 899944C162354 906326 163592 911660 164449 915661L164925 917947C165211 919185 165497 920328 165783 921566C168069 928900 170926 935377 172355 938616C172831 939568 173307 940616 173879 941569L177117 947093C177498 947665 177784 948236 178165 948903L179213 950427C179689 951189 180261 951951 180832 952713C181975 954237 185404 958428 191595 964619C192357 965286 193119 966048 193881 966619C200454 972144 218361 985098 244078 987003C246459 987193 248745 987193 251031 987193C288655 987193 322183 968048 344567 953380C397621 918613 457914 858130 534210 762880C534495 762499 534781 762118 535067 761832L536400 763546C612600 858415 672894 918804 726043 953570C749856 969286 786146 989765 827199 987098C846725 985574 865394 977383 879777 964048C880443 963381 881110 962714 881777 962047L886254 957190C886825 956618 887397 955951 887873 955285L889206 953665C890445 952141 891588 950522 892540 948808L897588 940140C898255 938902 898922 937759 899493 936425C903113 928424 907590 915565 908923 900802C911685 874894 907875 844033 897588 809266C884253 762403 858155 704491 819960 636769C834819 634864 849297 632768 863394 630387C904065 623434 935307 615528 964644 604765C979694 599240 999506 591239 1018746 578095C1029986 570760 1040082 561807 1048941 551425C1054370 544948 1059228 537328 1063228 528660C1063704 527707 1064085 526660 1064466 525707C1066371 520564 1067895 515325 1069134 509896C1069419 508657 1069610 507419 1069800 506181L1070181 503133C1070181 503133 1070181 502371 1070277 501990L1070753 497132C1070848 495989 1070943 494846 1070943 493703C1070943 473320 1063133 452841 1049036 436077ZM704136 190713C730044 168234 755571 148803 779574 133372C784146 130515 788527 127943 792623 125657C790813 136135 788241 146612 785955 155756C777097 188427 764905 220431 754332 247006C742236 276724 728139 307489 711660 340636C697849 339874 684990 339303 672989 338922C655177 338160 637937 337684 619935 337303C611457 325777 602409 313776 592598 300727C629269 260341 666702 223479 704231 190808ZM290274 132991C314849 148803 340471 168234 366379 190618C403717 223003 441055 259674 477631 299965C467630 313300 458391 325587 449723 337303C414290 338065 385239 339112 358950 340446C342376 307489 328374 276724 316182 247006C306086 221669 293322 188522 284464 156232C281988 146707 279416 135944 277606 125562C281607 127753 285893 130229 290274 132991ZM140446 499037C136255 497132 132540 495322 129207 493608C132445 491893 136160 490084 140351 488274C180070 470748 239411 454270 305800 442363C312087 452174 318087 461413 323993 470272C329232 478177 334470 485893 339709 493513C326946 512467 315706 529422 305610 545043C239506 533041 180261 516563 140541 498942ZM464010 702015C464010 702015 463915 702110 463820 702205C398955 771262 333518 827840 284369 857368C282083 858701 279892 859939 277892 861082C278940 854701 280559 847271 282750 838699C295799 787359 323326 718207 359235 646198C385048 647532 414004 648484 449437 649246C458581 661724 468011 674297 477726 687156C472964 692490 468392 697348 464010 701920ZM494300 565141C477345 541614 461058 517611 445437 493417C449342 487321 453247 481416 457057 475606C468963 457699 481346 439887 494014 422361C521351 421504 549164 421504 576786 422361C589359 439696 601647 457413 613458 475225C617458 481225 621363 487226 625269 493417C609838 517516 593455 541519 576501 565045C548973 565903 521446 565903 494205 565045ZM786146 857368C737092 827840 671751 771166 606695 701729C602218 696967 597551 691918 592503 686489C601932 674011 611172 661629 620220 649342C638127 648961 655082 648580 672417 647818C684800 647437 697659 646865 711375 646103C747189 718017 774621 787168 787575 838699C787575 838699 787575 838699 787575 838699C789765 847176 791289 854605 792337 860987C790337 859844 788241 858701 786051 857368ZM924258 501704C900732 511324 873681 520183 841486 528660C817578 534756 792147 540280 764429 545233C754237 529517 742998 512563 730139 493513C735473 485797 740712 477987 746046 470081C751951 461223 757952 451984 764238 442268C792051 447221 817483 452555 841296 458651C873681 467128 900827 475891 923592 485226C930450 488179 936355 490941 941499 493703C936450 496370 930735 499037 924163 501895Z"></path></svg><div class="el tx" data-name="제목(1수준)" style="left:79.53px;top:134.4px;width:831.27px;height:32.32px"><div class="tin"><p class="pp" style="font-size:26.67px;line-height:32.32px;font-weight:700;color:#0070BC">플랫폼 = 주변국 핵활동 DB + 인공지능 기반 빅데이터 플랫폼</p></div></div><div class="el tx" data-name="근거" style="left:49.2px;top:654.67px;width:861.6px;height:14.26px;justify-content:center"><div class="tin"><p class="pp" style="font-size:10.67px;line-height:12.93px;font-weight:400;color:#7F7F7F">근거 · 최종보고서 10쪽(과제의 목표와 범위)</p></div></div><svg class="el" style="left:91.87px;top:198.26px;width:240px;height:240px" viewBox="0 0 240 240" preserveAspectRatio="none" aria-hidden="true"><path d="M120 0L127.85 0.26L135.66 1.03L143.41 2.31L151.06 4.09L158.57 6.37L165.92 9.13L173.07 12.38L180 16.08L186.67 20.22L193.05 24.8L199.12 29.78L204.85 35.15L210.22 40.88L215.2 46.95L219.78 53.33L223.92 60L227.62 66.93L230.87 74.08L233.63 81.43L235.91 88.94L237.69 96.59L238.97 104.34L239.74 112.15L240 120L239.74 127.85L238.97 135.66L237.69 143.41L235.91 151.06L233.63 158.57L230.87 165.92L227.62 173.07L223.92 180L219.78 186.67L215.2 193.05L210.22 199.12L204.85 204.85L199.12 210.22L193.05 215.2L186.67 219.78L180 223.92L173.07 227.62L165.92 230.87L158.57 233.63L151.06 235.91L143.41 237.69L135.66 238.97L127.85 239.74L120 240L112.15 239.74L104.34 238.97L96.59 237.69L88.94 235.91L81.43 233.63L74.08 230.87L66.93 227.62L60 223.92L53.33 219.78L46.95 215.2L40.88 210.22L35.15 204.85L29.78 199.12L24.8 193.05L20.22 186.67L16.08 180L12.38 173.07L9.13 165.92L6.37 158.57L4.09 151.06L2.31 143.41L1.03 135.66L0.26 127.85L0 120L0.26 112.15L1.03 104.34L2.31 96.59L4.09 88.94L6.37 81.43L9.13 74.08L12.38 66.93L16.08 60L20.22 53.33L24.8 46.95L29.78 40.88L35.15 35.15L40.88 29.78L46.95 24.8L53.33 20.22L60 16.08L66.93 12.38L74.08 9.13L81.43 6.37L88.94 4.09L96.59 2.31L104.34 1.03L112.15 0.26Z" fill="none" stroke="#7F7F7F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0.1 5"></path></svg><div class="el tx" style="left:111.03px;top:217.42px;width:201.67px;height:201.67px;border-radius:100.83px;background:#EAF4FB;border:1.67px solid #0070BC"><div class="tin"></div></div><div class="el tx" style="left:126.53px;top:275.59px;width:170.67px;height:22.62px"><div class="tin"><p class="pp" style="font-size:18.67px;line-height:22.62px;font-weight:700;color:#175090;text-align:center">주변국 핵활동 DB</p></div></div><div class="el tx" style="left:137.2px;top:306.26px;width:149.33px;height:32.24px"><div class="tin"><p class="pp" style="font-size:12.67px;line-height:16.12px;font-weight:400;color:#595959;text-align:center">주변국 핵활동을 탐지·추정할 수 있는 공개출처정보의 집합</p></div></div><div class="el tx" style="left:100.62px;top:220.1px;width:55.77px;height:23.67px;border-radius:11.83px;background:#FFFFFF;border:1px solid #175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:12.67px;line-height:15.35px;font-weight:600;color:#175090;text-align:center">기고문</p></div></div><div class="el tx" style="left:57.01px;top:306.42px;width:69.71px;height:23.67px;border-radius:11.83px;background:#FFFFFF;border:1px solid #175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:12.67px;line-height:15.35px;font-weight:600;color:#175090;text-align:center">언론 발표</p></div></div><div class="el tx" style="left:95.05px;top:392.75px;width:66.92px;height:23.67px;border-radius:11.83px;background:#FFFFFF;border:1px solid #175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:12.67px;line-height:15.35px;font-weight:600;color:#175090;text-align:center">위성영상</p></div></div><div class="el tx" style="left:326.53px;top:288.79px;width:42.67px;height:58.93px;justify-content:center"><div class="tin"><p class="pp" style="font-size:40px;line-height:48.48px;font-weight:700;color:#175090;text-align:center">+</p></div></div><div class="el tx" style="left:383.87px;top:218.26px;width:200px;height:200px;border-radius:100px;background:#0070BC"><div class="tin"></div></div><div class="el tx" style="left:395.87px;top:264.92px;width:176px;height:48px"><div class="tin"><p class="pp" style="font-size:18px;line-height:21.82px;font-weight:700;color:#FFFFFF;text-align:center">인공지능 기반</p><p class="pp" style="font-size:18px;line-height:21.82px;font-weight:700;color:#FFFFFF;text-align:center">빅데이터 플랫폼</p></div></div><div class="el tx" style="left:409.2px;top:320.92px;width:149.33px;height:32.24px"><div class="tin"><p class="pp" style="font-size:12.67px;line-height:16.12px;font-weight:400;color:#FFFFFF;text-align:center">기계학습으로 현황 분석과 예측·추론까지</p></div></div><div class="el tx" style="left:591.87px;top:288.79px;width:42.67px;height:58.93px;justify-content:center"><div class="tin"><p class="pp" style="font-size:40px;line-height:48.48px;font-weight:700;color:#175090;text-align:center">=</p></div></div><div class="el tx" style="left:645.2px;top:218.26px;width:265.6px;height:200px;border-radius:13.33px;background:#175090"><div class="tin"></div></div><div class="el tx" style="left:663.87px;top:240.92px;width:228.27px;height:23.43px"><div class="tin"><p class="pp" style="font-size:19.33px;line-height:23.43px;font-weight:700;color:#FFFFFF">통합 빅데이터 플랫폼</p></div></div><div class="el tx" style="left:663.87px;top:272.92px;width:228.27px;height:74.66px"><div class="tin"><p class="pp" style="font-size:14px;line-height:18.66px;font-weight:400;color:#D6E6F5">원시데이터의 입력⁠·⁠가공⁠·⁠저장⁠·⁠관리⁠·⁠질의⁠·⁠분석을 지원하고, 맞춤형 주변국 핵활동 빅데이터 서비스를 제공</p></div></div><div class="el tx" style="left:130.67px;top:445.09px;width:162.4px;height:23.67px;border-radius:11.83px;border:1px solid #175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.16px;font-weight:600;color:#175090;text-align:center">영역 ① 빅데이터 DB 구축</p></div></div><div class="el tx" style="left:369.23px;top:445.09px;width:229.27px;height:23.67px;border-radius:11.83px;border:1px solid #175090;padding:0 0px 0 0px;justify-content:center"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.16px;font-weight:600;color:#175090;text-align:center">영역 ② 인공지능 기반 분석 플랫폼 개발</p></div></div><div class="el tx" style="left:49.2px;top:494.26px;width:861.6px;height:16.16px"><div class="tin"><p class="pp" style="font-size:13.33px;line-height:16.16px;color:#595959">플랫폼이 지원하는 원시데이터의 흐름</p></div></div><svg class="el" style="left:49.2px;top:516.92px;width:140.27px;height:42.67px" viewBox="0 0 140.27 42.67" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L125.6 0L140.27 21.33L125.6 42.67L0 42.67Z" fill="#57ADE5"></path></svg><div class="el tx" style="left:55.87px;top:516.92px;width:117.6px;height:42.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700;color:#FFFFFF;text-align:center">입력</p></div></div><svg class="el" style="left:193.47px;top:516.92px;width:140.27px;height:42.67px" viewBox="0 0 140.27 42.67" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L125.6 0L140.27 21.33L125.6 42.67L0 42.67L14.67 21.33Z" fill="#57ADE5"></path></svg><div class="el tx" style="left:212.13px;top:516.92px;width:105.6px;height:42.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700;color:#FFFFFF;text-align:center">가공</p></div></div><svg class="el" style="left:337.73px;top:516.92px;width:140.27px;height:42.67px" viewBox="0 0 140.27 42.67" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L125.6 0L140.27 21.33L125.6 42.67L0 42.67L14.67 21.33Z" fill="#0070BC"></path></svg><div class="el tx" style="left:356.4px;top:516.92px;width:105.6px;height:42.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700;color:#FFFFFF;text-align:center">저장</p></div></div><svg class="el" style="left:482px;top:516.92px;width:140.27px;height:42.67px" viewBox="0 0 140.27 42.67" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L125.6 0L140.27 21.33L125.6 42.67L0 42.67L14.67 21.33Z" fill="#0070BC"></path></svg><div class="el tx" style="left:500.67px;top:516.92px;width:105.6px;height:42.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700;color:#FFFFFF;text-align:center">관리</p></div></div><svg class="el" style="left:626.27px;top:516.92px;width:140.27px;height:42.67px" viewBox="0 0 140.27 42.67" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L125.6 0L140.27 21.33L125.6 42.67L0 42.67L14.67 21.33Z" fill="#175090"></path></svg><div class="el tx" style="left:644.93px;top:516.92px;width:105.6px;height:42.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700;color:#FFFFFF;text-align:center">질의</p></div></div><svg class="el" style="left:770.53px;top:516.92px;width:140.27px;height:42.67px" viewBox="0 0 140.27 42.67" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L125.6 0L140.27 21.33L125.6 42.67L0 42.67L14.67 21.33Z" fill="#175090"></path></svg><div class="el tx" style="left:789.2px;top:516.92px;width:105.6px;height:42.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16px;line-height:19.39px;font-weight:700;color:#FFFFFF;text-align:center">분석</p></div></div><div class="el tx" data-name="핵심 글" style="left:49.2px;top:588.46px;width:861.6px;height:50.67px;border-radius:10.67px;background:#175090;padding:0 18.67px 0 18.67px;justify-content:center"><div class="tin"><p class="pp" style="font-size:16.67px;line-height:21.21px;font-weight:600;color:#FFFFFF;text-align:center">1단계(2024~2026)의 주요 목표: 영역 ①의 빅데이터 DB와 이를 유통할 수 있는 플랫폼</p></div></div><div class="el tx" data-name="pageno" style="left:400px;top:682.13px;width:160px;height:12.93px"><div class="tin"><p class="pp" style="font-size:10.67px;line-height:12.93px;font-weight:400;color:#7F7F7F;text-align:center">4 / 86</p></div></div></section>
@@ -306,9 +310,10 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
   var slides = [].filter.call(stage.children, function (e) { return e.classList.contains('slide'); });
   var N = slides.length;
   if (!N) { return; }
-  /* 파일로 저장할 때 쓰는 원본: 스크립트가 아무것도 바꾸기 전의 문서(숫자를 넣는 표가 있는 덱만) */
+  /* 파일로 저장할 때 쓰는 원본: 스크립트가 아무것도 바꾸기 전의 문서(발표 화면에서 고치는 표·날짜가 있는 덱만) */
   var TB0 = (function () { var t = stage.querySelector('table[data-budget]'); return t ? t.outerHTML : ''; })();
-  var SRC = TB0 ? '<!doctype html>\n' + R.outerHTML : '';
+  var ED0 = (function () { var t = stage.querySelector('.el[data-edit]'); return t ? t.outerHTML : ''; })();
+  var SRC = TB0 || ED0 ? '<!doctype html>\n' + R.outerHTML : '';
   R.classList.add('js');
 
   var cur = 0, ready = false, uiTimer = 0;
@@ -394,6 +399,7 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
     if (cnt) { cnt.textContent = (cur + 1) + ' / ' + N; }
     if (notesBox) { notesBox.textContent = noteText(); }
     if (bud) { bud.at(cur); }
+    if (fld) { fld.at(cur); }
     [].forEach.call(tocBox ? tocBox.querySelectorAll('a[data-go]') : [], function (a) {
       a.classList.toggle('cur', +a.getAttribute('data-go') === cur);
     });
@@ -1151,6 +1157,63 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
   window.addEventListener('hashchange', fromHash);
   if (window.ResizeObserver && vp) { new ResizeObserver(fit).observe(vp); }
 
+  /* ---- 발표 화면에서 고친 것을 파일로: 표의 숫자(bud)와 표지 날짜(fld)가 한 파일에 함께 담긴다.
+     part = { name, src: 원본 마크업, make(): 지금 값의 마크업, flush(): 입력 중인 칸 마감, done(wrote): 저장 뒤 정리 } ---- */
+  var saver = (function () {
+    var parts = [], tail = '', me = D.currentScript;
+    function gather() {                                                       // 이 스크립트 뒤에 오는 스크립트(편집기 기록 등)도 파일에 담는다
+      for (var x = me ? me.nextElementSibling : null; x; x = x.nextElementSibling) { if (/^(SCRIPT|STYLE|TEMPLATE)$/.test(x.tagName)) { tail += x.outerHTML + '\n'; } }
+    }
+    if (D.readyState === 'loading') { D.addEventListener('DOMContentLoaded', gather); } else { gather(); }
+    function html() {
+      var s = SRC, end;
+      parts.forEach(function (p) {
+        var at = s.indexOf(p.src);
+        if (at < 0) { throw new Error(p.name + '의 자리를 찾지 못함'); }
+        s = s.slice(0, at) + p.make() + s.slice(at + p.src.length);
+      });
+      end = s.lastIndexOf('</body>');
+      return s.slice(0, end) + (tail ? '\n' + tail : '\n') + s.slice(end) + '\n';
+    }
+    function save(tell) {
+      var name = 'deck.html', blob;
+      parts.forEach(function (p) { p.flush(); });
+      try { name = decodeURIComponent(location.pathname.split('/').pop()) || name; } catch (e) { /* 그대로 */ }
+      if (!/\.html?$/i.test(name)) { name += '.html'; }
+      try { blob = new Blob([html()], { type: 'text/html;charset=utf-8' }); } catch (e) { tell('파일을 만들지 못했습니다: ' + e.message); return; }
+      /* 고른 파일에 쓴 때만 그 파일의 값을 '처음 값'으로 삼는다. 내려받은 때는 지금 연 파일이 그대로이므로 브라우저 저장분을 계속 이어 쓴다 */
+      function done(where, wrote) { parts.forEach(function (p) { p.done(!!wrote); }); tell(where); }
+      function down() {
+        var l = mk('a');
+        l.href = URL.createObjectURL(blob);
+        l.download = name;
+        D.body.appendChild(l);
+        l.click();
+        l.remove();
+        setTimeout(function () { URL.revokeObjectURL(l.href); }, 20000);
+        done('고친 내용을 담은 파일을 내려받았습니다: ' + name);
+      }
+      if (typeof window.showSaveFilePicker !== 'function') { down(); return; }
+      window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML 발표자료', accept: { 'text/html': ['.html'] } }] }).then(function (h) {
+        return h.createWritable().then(function (w) { return w.write(blob).then(function () { return w.close(); }); }).then(function () { done('파일에 저장했습니다: ' + h.name, true); });
+      }).catch(function (e) { if (e && e.name === 'AbortError') { tell('파일 저장을 취소했습니다'); } else { down(); } });
+    }
+    return { add: function (p) { parts.push(p); }, html: html, save: save };
+  })();
+  function clean(s) { return String(s == null ? '' : s).replace(/[\u200b\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim(); }
+  function typing(p, on, label) {                                             // 글상자 하나를 고칠 수 있게 / 없게
+    if (!on) { p.contentEditable = 'inherit'; p.removeAttribute('role'); p.removeAttribute('aria-label'); return; }
+    try { p.contentEditable = 'plaintext-only'; } catch (e) { p.contentEditable = 'true'; }
+    p.setAttribute('role', 'textbox');
+    p.setAttribute('aria-label', label);
+  }
+  function selectAll(p) { var r = D.createRange(), s = window.getSelection(); r.selectNodeContents(p); s.removeAllRanges(); s.addRange(r); }
+  function pastePlain(e) {
+    var t = e.clipboardData ? clean(e.clipboardData.getData('text/plain')) : '';
+    e.preventDefault();
+    D.execCommand('insertText', false, t);
+  }
+
   /* ---- 연구개발비 집행 실적 표(table[data-budget]): 발표 화면에서 숫자를 넣고 저장한다.
      예산·집행액을 적으면 집행률(집행액÷예산)·구성비(예산÷총예산)·총계를 계산한다. 계산하는 칸도 직접 고칠 수 있고, 비우면 다시 계산한다.
      저장은 둘: 이 브라우저(localStorage, 고칠 때마다) · 파일(숫자를 담은 HTML 을 새로 쓴다). ---- */
@@ -1158,8 +1221,7 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
     var tb = stage.querySelector('table[data-budget]');
     if (!tb || !SRC) { return null; }
     var si = slides.indexOf(tb.closest('.slide')), wrap = D.querySelector('.stage-wrap'), KEY = 'deck-budget:' + tb.getAttribute('data-budget');
-    var C = {}, ids = [], rows = [], man = {}, man0 = {}, sig = '', editing = false, spare = null, tail = '', me = D.currentScript;
-    function clean(s) { return String(s == null ? '' : s).replace(/[\u200b\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim(); }
+    var C = {}, ids = [], rows = [], man = {}, man0 = {}, sig = '', editing = false, spare = null;
     function num(s) { s = clean(s).replace(/[,\s]/g, '').replace(/%$/, ''); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; }
     function comma(s) { var p = clean(s).replace(/[,\s]/g, '').split('.'); p[0] = p[0].replace(/^(-?)0+(?=\d)/, '$1').replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
     [].forEach.call(tb.querySelectorAll('td[data-b]'), function (td) {
@@ -1219,7 +1281,7 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
       setEdit(false);
       tell(good ? '저장했습니다 · 이 브라우저에서 다시 열어도 그대로입니다' : '이 창에서는 브라우저 저장이 안 됩니다 · 「파일로 저장」을 쓰세요');
     }, 'pri');
-    var bFile = but('파일로 저장', '숫자를 담은 HTML 파일로 저장합니다(지금 파일을 고르면 덮어씁니다)', saveFile);
+    var bFile = but('파일로 저장', '숫자를 담은 HTML 파일로 저장합니다(지금 파일을 고르면 덮어씁니다)', function () { saver.save(tell); });
     var bBack = but('처음 값으로', '이 파일에 들어 있던 값으로 되돌립니다', function () {
       if (bBack.getAttribute('data-sure')) { man = copy(man0); keep(); paint(); sure(false); tell('파일에 들어 있던 값으로 되돌렸습니다'); return; }
       sure(true);
@@ -1238,10 +1300,7 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
       bar_.classList.toggle('on', editing);
       ids.forEach(function (id) {
         var p = C[id].p;
-        if (!editing) { p.contentEditable = 'inherit'; p.removeAttribute('role'); p.removeAttribute('aria-label'); return; }
-        try { p.contentEditable = 'plaintext-only'; } catch (e) { p.contentEditable = 'true'; }
-        p.setAttribute('role', 'textbox');
-        p.setAttribute('aria-label', label(id));
+        typing(p, editing, label(id));
       });
       ui_();
       if (editing) { tell('칸을 눌러 입력 · Enter 는 아래 칸 · 집행률 · 구성비 · 총계는 자동 계산'); C[rows[0] + '.x'].p.focus(); }
@@ -1251,7 +1310,6 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
       while (i > 0 && tr.cells[i - 1].hasAttribute('data-b')) { i -= 1; }
       return clean(tr.cells[i - 1].textContent) + ' ' + h;
     }
-    function selectAll(p) { var r = D.createRange(), s = window.getSelection(); r.selectNodeContents(p); s.removeAllRanges(); s.addRange(r); }
     function commit(id) {
       var o = C[id], s = clean(o.p.textContent), before = man[id];
       delete man[id];
@@ -1272,64 +1330,107 @@ body.ui .bud-here .bt,.bud-here .bt.on,.bud-here .bt:focus-within,.bud-here .bt:
         else if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
         else if (e.key === 'Escape') { e.preventDefault(); o.p.textContent = show1(id); o.p.blur(); }
       });
-      o.p.addEventListener('paste', function (e) {
-        var t = e.clipboardData ? clean(e.clipboardData.getData('text/plain')) : '';
-        e.preventDefault();
-        D.execCommand('insertText', false, t);
-      });
+      o.p.addEventListener('paste', pastePlain);
       o.td.addEventListener('mousedown', function (e) { if (editing && e.target !== o.p) { e.preventDefault(); o.p.focus(); } });
     });
 
-    function gather() {                                                       // 이 스크립트 뒤에 오는 스크립트(편집기 기록 등)도 파일에 담는다
-      for (var x = me ? me.nextElementSibling : null; x; x = x.nextElementSibling) { if (/^(SCRIPT|STYLE|TEMPLATE)$/.test(x.tagName)) { tail += x.outerHTML + '\n'; } }
-    }
-    if (D.readyState === 'loading') { D.addEventListener('DOMContentLoaded', gather); } else { gather(); }
-    function fileHTML() {
-      var box = D.createElement('div'), at = SRC.indexOf(TB0), s, end;
-      if (at < 0) { throw new Error('표를 찾지 못함'); }
-      box.innerHTML = TB0;
-      [].forEach.call(box.querySelectorAll('td[data-b]'), function (td) {
-        var id = td.getAttribute('data-b');
-        (td.querySelector('.pp') || td).textContent = show1(id) || '\u200b';
-        if (C[id].auto) { td.setAttribute('data-a', calc(id)); }
-      });
-      s = SRC.slice(0, at) + box.innerHTML + SRC.slice(at + TB0.length);
-      end = s.lastIndexOf('</body>');
-      return s.slice(0, end) + (tail ? '\n' + tail : '\n') + s.slice(end) + '\n';
-    }
-    function saveFile() {
-      var a = D.activeElement, name = 'deck.html', blob;
-      if (a && a.blur && tb.contains(a)) { a.blur(); }
-      try { name = decodeURIComponent(location.pathname.split('/').pop()) || name; } catch (e) { /* 그대로 */ }
-      if (!/\.html?$/i.test(name)) { name += '.html'; }
-      try { blob = new Blob([fileHTML()], { type: 'text/html;charset=utf-8' }); } catch (e) { tell('파일을 만들지 못했습니다: ' + e.message); return; }
-      /* 고른 파일에 쓴 때만 그 파일의 숫자를 '처음 값'으로 삼는다. 내려받은 때는 지금 연 파일이 그대로이므로 브라우저 저장분을 계속 이어 쓴다 */
-      function done(where, wrote) {
+    saver.add({ name: '표', src: TB0,
+      make: function () {
+        var box = D.createElement('div');
+        box.innerHTML = TB0;
+        [].forEach.call(box.querySelectorAll('td[data-b]'), function (td) {
+          var id = td.getAttribute('data-b');
+          (td.querySelector('.pp') || td).textContent = show1(id) || '\u200b';
+          if (C[id].auto) { td.setAttribute('data-a', calc(id)); }
+        });
+        return box.innerHTML;
+      },
+      flush: function () { var a = D.activeElement; if (a && a.blur && tb.contains(a)) { a.blur(); } },
+      done: function (wrote) {
         if (wrote) { man0 = copy(man); sig = sigOf(man0); try { localStorage.setItem(KEY, JSON.stringify({ sig: sig, man: man })); } catch (e) { /* 파일에는 담겼다 */ } } else { keep(); }
         setEdit(false);
-        tell(where);
-      }
-      function down() {
-        var l = mk('a');
-        l.href = URL.createObjectURL(blob);
-        l.download = name;
-        D.body.appendChild(l);
-        l.click();
-        l.remove();
-        setTimeout(function () { URL.revokeObjectURL(l.href); }, 20000);
-        done('숫자를 담은 파일을 내려받았습니다: ' + name);
-      }
-      if (typeof window.showSaveFilePicker !== 'function') { down(); return; }
-      window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML 발표자료', accept: { 'text/html': ['.html'] } }] }).then(function (h) {
-        return h.createWritable().then(function (w) { return w.write(blob).then(function () { return w.close(); }); }).then(function () { done('파일에 저장했습니다: ' + h.name, true); });
-      }).catch(function (e) { if (e && e.name === 'AbortError') { tell('파일 저장을 취소했습니다'); } else { down(); } });
-    }
+      } });
     paint();
     ui_();
     return {
       at: function (i) { wrap.classList.toggle('bud-here', i === si); if (i !== si) { setEdit(false); msg.textContent = ''; } },
-      html: fileHTML
+      html: saver.html
     };
+  })();
+
+  /* ---- 표지 날짜(.el[data-edit]): 발표 화면에서 고쳐 저장한다. 저장 방식은 표와 같다(이 브라우저 · 파일).
+     연·월·일로 읽히면 요일을 달력과 맞춰 본다: 빠졌으면 붙이고, 틀렸으면 고치지 않고 알리기만 한다. ---- */
+  var fld = (function () {
+    var el = stage.querySelector('.el[data-edit]');
+    if (!el || !SRC) { return null; }
+    var p = el.querySelector('.pp') || el, si = slides.indexOf(el.closest('.slide')), wrap = D.querySelector('.stage-wrap'), KEY = 'deck-edit:' + el.getAttribute('data-edit');
+    var base = clean(p.textContent), val = base, before = base, spare = null, editing = false, hint = '';
+    (function () {
+      var v = null;
+      try { v = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { v = null; }
+      if (!v || typeof v.val !== 'string' || !clean(v.val)) { return; }
+      if (v.base === base) { val = clean(v.val); } else if (clean(v.val) !== base) { spare = clean(v.val); }   // 파일의 날짜가 그사이 바뀌었으면 파일을 따른다
+    })();
+    function keep() {
+      try {
+        if (val === base) { localStorage.removeItem(KEY); } else { localStorage.setItem(KEY, JSON.stringify({ base: base, val: val })); }
+        return true;
+      } catch (e) { return false; }
+    }
+    function weekday(s) {
+      var m = /^(\d{4})\s*([.\-\/년])\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*[.일]?\s*(?:\(\s*([일월화수목금토])(?:요일)?\s*\))?$/.exec(s), d, w;
+      hint = '';
+      if (!m) { return s; }
+      d = new Date(+m[1], m[3] - 1, +m[4]);
+      if (d.getMonth() !== m[3] - 1 || d.getDate() !== +m[4]) { hint = ' · 달력에 없는 날짜입니다'; return s; }
+      w = '일월화수목금토'.charAt(d.getDay());
+      if (m[5]) { if (m[5] !== w) { hint = ' · 요일을 확인하세요: 이 날은 ' + w + '요일입니다'; } return s; }
+      hint = ' · 요일(' + w + ')을 붙였습니다';
+      return s + (m[2] === '.' ? (/\.$/.test(s) ? '' : '.') + (/\. /.test(s) ? ' ' : '') : ' ') + '(' + w + ')';
+    }
+    function paint() { if (clean(p.textContent) !== val) { p.textContent = val; } }
+    function commit() { val = weekday(clean(p.textContent) || base); p.textContent = val; return keep(); }
+    var bar_ = mk('div', 'bt2'), msg = mk('span', 'bt-m2');
+    function but(t, title, fn, cls) { var b = mk('button', cls || '', t); b.type = 'button'; b.title = title; b.addEventListener('click', fn); bar_.appendChild(b); return b; }
+    function tell(s) { msg.textContent = s; say(s); }
+    function store() {
+      var good = commit(), h = hint;
+      setEdit(false);
+      tell((good ? '저장했습니다 · 이 브라우저에서 다시 열어도 그대로입니다' : '이 창에서는 브라우저 저장이 안 됩니다 · 「파일로 저장」을 쓰세요') + h);
+    }
+    var bEdit = but('날짜 수정', '표지 날짜를 고칩니다', function () { setEdit(true); }, 'pri');
+    var bSave = but('저장', '이 브라우저에 저장하고 입력을 마칩니다', store, 'pri');
+    but('파일로 저장', '고친 내용을 담은 HTML 파일로 저장합니다(지금 파일을 고르면 덮어씁니다)', function () { saver.save(tell); });
+    var bBack = but('처음 값으로', '이 파일에 들어 있던 날짜로 되돌립니다', function () { p.textContent = base; commit(); setEdit(false); tell('파일에 들어 있던 날짜로 되돌렸습니다'); });
+    var bLoad = but('저장해 둔 날짜 불러오기', '이 브라우저에 저장해 둔 날짜가 파일의 날짜와 다릅니다', function () { val = spare; spare = null; keep(); paint(); ui_(); tell('저장해 둔 날짜를 불러왔습니다'); });
+    bar_.appendChild(msg);
+    wrap.appendChild(bar_);
+    function ui_() { bEdit.hidden = editing; bSave.hidden = !editing; bBack.hidden = !editing; bLoad.hidden = !spare; }
+    function setEdit(on) {
+      if (editing === !!on) { return; }
+      editing = !!on;
+      el.classList.toggle('ed-on', editing);
+      bar_.classList.toggle('on', editing);
+      typing(p, editing, '표지 날짜');
+      ui_();
+      if (editing) { before = val; tell('날짜를 고친 뒤 Enter 또는 「저장」 · Esc 는 취소'); p.focus(); selectAll(p); }
+    }
+    p.addEventListener('blur', function () { if (editing) { commit(); if (hint) { tell(hint.slice(3)); } } });
+    p.addEventListener('keydown', function (e) {
+      if (!editing) { return; }
+      e.stopPropagation();                                                    // 넘김 글쇠·단축키가 먹지 않게
+      if (e.isComposing) { return; }
+      if (e.key === 'Enter') { e.preventDefault(); store(); }
+      else if (e.key === 'Escape') { e.preventDefault(); p.textContent = before; commit(); setEdit(false); tell('고치지 않았습니다'); }
+    });
+    p.addEventListener('paste', pastePlain);
+    saver.add({ name: '표지 날짜', src: ED0,
+      make: function () { var box = D.createElement('div'); box.innerHTML = ED0; (box.querySelector('.pp') || box.firstChild).textContent = val; return box.innerHTML; },
+      flush: function () { if (editing) { commit(); } },
+      done: function (wrote) { if (wrote) { base = val; spare = null; } keep(); setEdit(false); ui_(); } });
+    paint();
+    ui_();
+    return { at: function (i) { wrap.classList.toggle('cov-here', i === si); if (i !== si) { if (editing) { commit(); } setEdit(false); msg.textContent = ''; } } };
   })();
 
   /* ---- 시작 ---- */
